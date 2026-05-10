@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0/1 Knapsack Visualiser</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="hero">
+    <div class="hero-badge">Dynamic Programming</div>
+    <h1 class="hero-title">0/1 Knapsack <span class="accent">Visualiser</span></h1>
+    <p class="hero-sub">Watch the DP table fill in real time</p>
+  </div>
+
+  <div class="card-panel">
+    <div class="inputs-row">
+      <div class="field">
+        <label for="profit">Profit Array</label>
+        <input type="text" id="profit" placeholder="e.g. 3 2 4 5" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="weight">Weight Array</label>
+        <input type="text" id="weight" placeholder="e.g. 4 1 2 6" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="maxw">Max Weight</label>
+        <input type="number" id="maxw" placeholder="e.g. 12" autocomplete="off">
+      </div>
+      <div class="field speed-field">
+        <label for="speed">Speed <span id="speed-label">Medium</span></label>
+        <input type="range" id="speed" min="150" max="900" value="500">
+      </div>
+      <div class="field btn-field">
+        <button onclick="start()" id="startBtn">
+          <span class="btn-icon">&#9654;</span> Start
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="data">
+    <div id="ans" class="ans-box hidden"></div>
+  </div>
+
+  <div id="data2">
+    <div class="table-wrap">
+      <table id="table"></table>
+    </div>
+  </div>
+
+  <div class="legend hidden" id="legend">
+    <div class="legend-item"><span class="leg-dot current"></span> Current cell</div>
+    <div class="legend-item"><span class="leg-dot ref"></span> Reference cells</div>
+    <div class="legend-item"><span class="leg-dot filled"></span> Filled</div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
